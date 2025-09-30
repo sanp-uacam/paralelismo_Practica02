@@ -7,7 +7,6 @@ import java.util.List;
 
 public class BenchmarkMonteCarlo {
 
-    // ================== Versión Secuencial ==================
     public static double runSequential(long totalSamples) {
         long insideCircle = 0;
         ThreadLocalRandom rnd = ThreadLocalRandom.current();
@@ -29,7 +28,6 @@ public class BenchmarkMonteCarlo {
         return duration;
     }
 
-    // ================== Versión Paralela ==================
     static class MonteCarloTask implements Runnable {
         private final long numSamples;
         private final AtomicLong globalCount;
@@ -79,7 +77,6 @@ public class BenchmarkMonteCarlo {
         return duration;
     }
 
-    // ================== MAIN ==================
     public static void main(String[] args) throws InterruptedException {
         long[] sampleSizes = {1_000_000L, 10_000_000L, 100_000_000L};
         int[] threadCounts = {2, 4, 8};
