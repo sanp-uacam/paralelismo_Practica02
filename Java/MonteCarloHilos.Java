@@ -3,11 +3,9 @@ package Java;
 import java.util.Random;
 
 public class MonteCarloHilos {
-    //variable compartida
     private static long globlalCount = 0; 
     private static final Object lock = new Object();
 
-    //clase para cada hilo
     static class MonteCarloPI extends Thread {
         private final int numSamples;
         private final int threadId;
@@ -46,7 +44,7 @@ public class MonteCarloHilos {
 
         Thread[] threads = new Thread[numThreads];
 
-        //crear y lanzar hilos
+        //crear y lanzar los hilos
         for (int i = 0; i < numThreads; i++){
             threads[i] = new MonteCarloPI(samplesPerThread, i);
             threads[i].start();
